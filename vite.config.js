@@ -10,6 +10,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(root, 'index.html'),
+        classic: resolve(root, 'classic.html'),
+        'classic-team': resolve(root, 'classic-team.html'),
         team: resolve(root, 'team.html'),
         support: resolve(root, 'support.html'),
         privacy: resolve(root, 'privacy.html'),

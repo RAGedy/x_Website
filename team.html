@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Team — AllEmber</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080c">
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=3">
@@ -11,180 +12,185 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png?v=3">
 <link rel="canonical" href="https://www.allember.com/team">
 <meta property="og:url" content="https://www.allember.com/team">
-<meta name="description" content="The six people behind AllEmber Systems: two founders and four founding engineers building unified AI stacks for firms of any background.">
+<meta name="description" content="The six people behind AllEmber Systems: two founders and four founding engineers.">
 <meta property="og:title" content="Team — AllEmber">
-<meta property="og:description" content="The six people behind AllEmber Systems: two founders and four founding engineers building unified AI stacks for firms of any background.">
+<meta property="og:description" content="The six people behind AllEmber Systems: two founders and four founding engineers.">
 <meta property="og:image" content="https://www.allember.com/assets/ember_fireplace_stars_faithful.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://www.allember.com/team","url":"https://www.allember.com/team","name":"The team behind AllEmber Systems","isPartOf":{"@id":"https://www.allember.com/#website"},"about":{"@id":"https://www.allember.com/#org"}},{"@type":"Person","name":"Colden Johnson","jobTitle":"Co-Founder & CEO","worksFor":{"@id":"https://www.allember.com/#org"}},{"@type":"Person","name":"Krishna Thiagarajan","jobTitle":"Co-Founder & COO","worksFor":{"@id":"https://www.allember.com/#org"}},{"@type":"Person","name":"Gavin Huang","jobTitle":"Founding Engineer \u2014 Ingestion & Retrieval","worksFor":{"@id":"https://www.allember.com/#org"}},{"@type":"Person","name":"Temuulen Enkhtamir","jobTitle":"Founding Engineer \u2014 Agent & Tooling","worksFor":{"@id":"https://www.allember.com/#org"}},{"@type":"Person","name":"Anar Nyambayar","jobTitle":"Founding Engineer \u2014 Product Surface","worksFor":{"@id":"https://www.allember.com/#org"}},{"@type":"Person","name":"Ethan Deal","jobTitle":"Founding Engineer \u2014 Systems & Integration","worksFor":{"@id":"https://www.allember.com/#org"}}]}</script>
-
-<script type="module" src="/src/pages/team.js"></script>
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');try{var q=/[?&]mode=(light|dark)/.exec(location.search);var m=q?q[1]:localStorage.getItem('ae-linework-mode');if(m==='light')d.dataset.mode='light'}catch(e){}})();
+</script>
+<script type="module" src="/src/pages/linework.js"></script>
 </head>
 <body>
 
-<a href="#main" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ================= NAV ================= -->
-<div class="nav-outer">
-  <div class="nav-pill">
-    <a class="brand-lockup" href="/" aria-label="AllEmber home">
-      <img class="ae" src="/assets/ae-mark.svg" alt="">
-      <span class="bar" aria-hidden="true"></span>
-      <span class="name"><em>All</em>Ember</span>
+<!-- ================= HEADER ================= -->
+<header class="head" id="head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="AllEmber home">
+      <svg viewBox="40 40 120 120" aria-hidden="true"><g fill="currentColor"><polygon points="80,40 97,40 57,160 40,160"/><rect x="105" y="40" width="55" height="16"/><rect x="105" y="92" width="55" height="16"/><rect x="105" y="144" width="55" height="16"/></g></svg>
+      <span><em>All</em>Ember</span>
     </a>
-    <ul class="nav-menu">
-      <li class="nav-item">
-        <button class="nav-link" type="button">How We Help</button>
-        <div class="nav-drop">
-          <ul>
-            <li><a href="/#approach"><span class="t">Initial Consult</span></a></li>
-            <li><a href="/#approach"><span class="t">Build</span></a></li>
-            <li><a href="/#approach"><span class="t">FDE on Retainer</span></a></li>
-          </ul>
-        </div>
-      </li>
-      <li class="nav-item"><a class="nav-link" href="team.html">Who We Are</a></li>
-      <li class="nav-item">
-        <button class="nav-link" type="button">Resources</button>
-        <div class="nav-drop">
-          <ul>
-            <li><a href="support.html"><span class="t">Support</span></a></li>
-            <li><a href="privacy.html"><span class="t">Privacy Policy</span></a></li>
-            <li><a href="terms.html"><span class="t">Terms of Service</span></a></li>
-          </ul>
-        </div>
-      </li>
-    </ul>
-    <div class="nav-side">
-      <a class="textlink" href="hearth-login.html">Log in</a>
-      <a class="nav-cta" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Let's talk</a>
-      <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
-        <span></span><span></span><span></span>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/#approach">How it works</a>
+      <a href="/#build">What we build</a>
+      <a href="/#why">Why Ember</a>
+      <a href="team.html" aria-current="page">Who we are</a>
+    </nav>
+    <div class="head-r">
+      <button class="btn mode" id="mode" type="button" aria-label="Switch between dark and light">
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
+      <a class="btn hide-m" href="hearth-login.html">Log in</a>
+      <a class="btn solid" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book a call</a>
+      <button class="btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
-  <nav class="nav-mobile" id="navMobile" aria-label="mobile">
-    <p class="eyebrow">How We Help</p>
-    <a href="/#approach">Initial Consult</a>
-    <a href="/#approach">Build</a>
-    <a href="/#approach">FDE on Retainer</a>
-    <p class="eyebrow">Who We Are</p>
-    <a href="team.html">Team</a>
-    <p class="eyebrow">Resources</p>
-    <a href="support.html">Support</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <p class="eyebrow">Account</p>
-    <a href="hearth-login.html">Log in</a>
-  </nav>
-</div>
+</header>
 
 <main id="main">
-<section class="page-hero container">
-  <h1 class="h-xl">The team behind <span class="grad">AllEmber Systems.</span></h1>
-</section>
-<section class="container sec-label">
-  <h2>The founders.</h2>
-  <div class="people-grid">
-    <article class="person-card"><div class="photo"><img loading="lazy" decoding="async" src="/assets/team/colden.png" alt="Colden Johnson"></div><div class="pbody">
-      <h3>Colden Johnson</h3>
-      <p class="role">Co-Founder &amp; CEO</p>
-      <p>Experience as an AI Automation Engineer at Texas Instruments, building production AI tooling inside one of the most data-intensive industrial environments in the world. Leads engineering, architecture, and product direction at Ember. Duke, CS &amp; Finance.</p>
-      <div class="tags"><span class="tag">Texas Instruments</span><span class="tag">Duke CS &amp; Finance</span></div></div></article>
-    <article class="person-card"><div class="photo"><img loading="lazy" decoding="async" src="/assets/team/krishna.png" alt="Krishna Thiagarajan"></div><div class="pbody">
-      <h3>Krishna Thiagarajan</h3>
-      <p class="role">Co-Founder &amp; COO</p>
-      <p>Experience in private equity, mergers and acquisitions, and finance. Analyst on the M&amp;A &amp; Strategy team at Stagwell, running buy-side deal flow and strategy mandates. Leads go-to-market, design partnerships, and customer engineering. Duke, CS &amp; Finance.</p>
-      <div class="tags"><span class="tag">Stagwell</span><span class="tag">Duke CS &amp; Finance</span></div></div></article>
+
+<!-- ================= PAGE HERO ================= -->
+<section class="shero" data-anim>
+  <div class="hero-bg" aria-hidden="true"><div class="plane"></div></div>
+  <div class="wrap">
+    <h1>The team behind AllEmber&nbsp;Systems.</h1>
+    <p>Two founders and four founding engineers.</p>
   </div>
 </section>
-<section class="container sec-label page-bottom">
-  <h2>The founding engineers.</h2>
-  <div class="people-grid">
-    <article class="person-card"><div class="photo photo--sm"><img loading="lazy" decoding="async" src="/assets/team/gavin.jpg" alt="Gavin Huang"></div><div class="pbody">
-      <h3>Gavin Huang</h3>
-      <p class="role">Founding Engineer &middot; Ingestion &amp; Retrieval</p>
-      <p>Previously AI Engineer at Intel and Solidigm, working on production ML systems operating against billions of records. At Ember, Gavin owns ingestion, chunking, and context enrichment &mdash; the layer that turns a firm's raw documents into something an agent can actually reason over.</p>
-      <div class="tags"><span class="tag">Intel &middot; Solidigm</span><span class="tag">Retrieval pipeline</span></div></div></article>
-    <article class="person-card"><div class="photo photo--sm"><img loading="lazy" decoding="async" src="/assets/team/temuulen.jpg" alt="Temuulen Enkhtamir"></div><div class="pbody">
-      <h3>Temuulen Enkhtamir</h3>
-      <p class="role">Founding Engineer &middot; Agent &amp; Tooling</p>
-      <p>Formerly a software engineer at AND Global, where he built agent-driven tooling against live production workloads. At Ember, Temuulen owns the agent runtime and developer surface &mdash; the code that gets called every time an LLM reaches into a customer's knowledge graph.</p>
-      <div class="tags"><span class="tag">AND Global</span><span class="tag">Agent &amp; SDK</span></div></div></article>
-    <article class="person-card"><div class="photo photo--sm"><img loading="lazy" decoding="async" src="/assets/team/anar.jpg" alt="Anar Nyambayar"></div><div class="pbody">
-      <h3>Anar Nyambayar</h3>
-      <p class="role">Founding Engineer &middot; Product Surface</p>
-      <p>Duke CS. Owns Ember's front-end and product surface &mdash; the interface customers, design partners, and operators see every day, and the only thing standing between a sophisticated retrieval graph and a partner-grade workflow.</p>
-      <div class="tags"><span class="tag">Duke CS</span><span class="tag">Front-end &amp; UX</span></div></div></article>
-    <article class="person-card"><div class="photo photo--sm"><img loading="lazy" decoding="async" src="/assets/team/ethan.png" alt="Ethan Deal"></div><div class="pbody">
-      <h3>Ethan Deal</h3>
-      <p class="role">Founding Engineer &middot; Systems &amp; Integration</p>
-      <p>Duke CS. Owns authentication, integration, and the systems plumbing that lets Ember plug into a tenant's identity provider, document stores, and existing agent stack &mdash; typically in an afternoon, without a custom deployment.</p>
-      <div class="tags"><span class="tag">Duke CS</span><span class="tag">Auth &amp; integrations</span></div></div></article>
+
+<!-- ================= FOUNDERS ================= -->
+<section class="people" data-once>
+  <div class="wrap people-head"><h2>The founders.</h2></div>
+  <div class="people-grid two">
+    <article class="person rise" style="--i:0">
+      <div class="person-photo"><img loading="lazy" decoding="async" src="/assets/team/colden.png" alt="Colden Johnson" width="800" height="800"></div>
+      <div class="person-body">
+        <h3>Colden Johnson</h3>
+        <p class="role">Co-Founder &amp; CEO</p>
+        <p>Experience as an AI Automation Engineer at Texas Instruments, building production AI tooling inside one of the most data-intensive industrial environments in the world. Leads engineering, architecture, and product direction at Ember. Duke, CS &amp; Finance.</p>
+        <div class="tags"><span>Texas Instruments</span><span>Duke CS &amp; Finance</span></div>
+      </div>
+    </article>
+    <article class="person rise" style="--i:1">
+      <div class="person-photo"><img loading="lazy" decoding="async" src="/assets/team/krishna.png" alt="Krishna Thiagarajan" width="800" height="800"></div>
+      <div class="person-body">
+        <h3>Krishna Thiagarajan</h3>
+        <p class="role">Co-Founder &amp; COO</p>
+        <p>Experience in private equity, mergers and acquisitions, and finance. Analyst on the M&amp;A &amp; Strategy team at Stagwell, running buy-side deal flow and strategy mandates. Leads go-to-market, design partnerships, and customer engineering. Duke, CS &amp; Finance.</p>
+        <div class="tags"><span>Stagwell</span><span>Duke CS &amp; Finance</span></div>
+      </div>
+    </article>
   </div>
 </section>
+
+<!-- ================= FOUNDING ENGINEERS ================= -->
+<section class="people" data-once>
+  <div class="wrap people-head"><h2>The founding engineers.</h2></div>
+  <div class="people-grid four">
+    <article class="person rise" style="--i:0">
+      <div class="person-photo"><img loading="lazy" decoding="async" src="/assets/team/gavin.jpg" alt="Gavin Huang" width="800" height="800"></div>
+      <div class="person-body">
+        <h3>Gavin Huang</h3>
+        <p class="role">Founding Engineer &middot; Ingestion &amp; Retrieval</p>
+        <p>Previously AI Engineer at Intel and Solidigm, working on production ML systems operating against billions of records. At Ember, Gavin owns ingestion, chunking, and context enrichment &mdash; the layer that turns a firm's raw documents into something an agent can actually reason over.</p>
+        <div class="tags"><span>Intel &middot; Solidigm</span><span>Retrieval pipeline</span></div>
+      </div>
+    </article>
+    <article class="person rise" style="--i:1">
+      <div class="person-photo"><img loading="lazy" decoding="async" src="/assets/team/temuulen.jpg" alt="Temuulen Enkhtamir" width="800" height="800"></div>
+      <div class="person-body">
+        <h3>Temuulen Enkhtamir</h3>
+        <p class="role">Founding Engineer &middot; Agent &amp; Tooling</p>
+        <p>Formerly a software engineer at AND Global, where he built agent-driven tooling against live production workloads. At Ember, Temuulen owns the agent runtime and developer surface &mdash; the code that gets called every time an LLM reaches into a customer's knowledge graph.</p>
+        <div class="tags"><span>AND Global</span><span>Agent &amp; SDK</span></div>
+      </div>
+    </article>
+    <article class="person rise" style="--i:2">
+      <div class="person-photo"><img loading="lazy" decoding="async" src="/assets/team/anar.jpg" alt="Anar Nyambayar" width="800" height="800"></div>
+      <div class="person-body">
+        <h3>Anar Nyambayar</h3>
+        <p class="role">Founding Engineer &middot; Product Surface</p>
+        <p>Duke CS. Owns Ember's front-end and product surface &mdash; the interface customers, design partners, and operators see every day, and the only thing standing between a sophisticated retrieval graph and a partner-grade workflow.</p>
+        <div class="tags"><span>Duke CS</span><span>Front-end &amp; UX</span></div>
+      </div>
+    </article>
+    <article class="person rise" style="--i:3">
+      <div class="person-photo"><img loading="lazy" decoding="async" src="/assets/team/ethan.png" alt="Ethan Deal" width="800" height="800"></div>
+      <div class="person-body">
+        <h3>Ethan Deal</h3>
+        <p class="role">Founding Engineer &middot; Systems &amp; Integration</p>
+        <p>Duke CS. Owns authentication, integration, and the systems plumbing that lets Ember plug into a tenant's identity provider, document stores, and existing agent stack &mdash; typically in an afternoon, without a custom deployment.</p>
+        <div class="tags"><span>Duke CS</span><span>Auth &amp; integrations</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" data-anim>
+  <div class="hero-bg" aria-hidden="true"><div class="plane"></div></div>
+  <div class="wrap">
+    <h2>Don't fall behind. Pull ahead.</h2>
+    <p class="sub">Book a free 30-minute call to see what's worth automating at your firm.</p>
+    <div class="ctas">
+      <a class="pillbtn ember" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book a free call <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="cta-alt">New to automation? <a href="no-ai-yet.html">Start here</a>.</p>
+  </div>
+</section>
+
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div>
-        <a href="/" class="brand-lockup brand-lockup--lg" aria-label="AllEmber home">
-          <img class="ae" src="/assets/ae-mark.svg" alt="">
-          <span class="bar" aria-hidden="true"></span>
-          <span class="name"><em>All</em>Ember</span>
-        </a>
-        <div class="foot-sub">
-          <span>AllEmber Systems</span>
-          <span>Ember Intelligence LLC</span>
-          <span class="fine">A Delaware LLC &middot; File No. 10630937</span>
-        </div>
-      </div>
-      <nav class="foot-cols" aria-label="footer">
-        <div class="foot-col">
-          <h4>How We Help</h4>
-          <ul>
-            <li><a href="/#approach">Initial Consult</a></li>
-            <li><a href="/#approach">Build</a></li>
-            <li><a href="/#approach">FDE on Retainer</a></li>
-          </ul>
-        </div>
-        <div class="foot-col">
-          <h4>Industries</h4>
-          <ul>
-            <li><a href="/#use-cases">Finance</a></li>
-            <li><a href="/#use-cases">Consulting</a></li>
-            <li><a href="/#use-cases">Research</a></li>
-            <li><a href="/#use-cases">Manufacturing</a></li>
-            <li><a href="/#use-cases">Small Business</a></li>
-          </ul>
-        </div>
-        <div class="foot-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="team.html">Who We Are</a></li>
-            <li><a href="https://allember.neetocal.com/" target="_blank" rel="noopener">Let's talk</a></li>
-            <li><a href="hearth-login.html">Log in</a></li>
-          </ul>
-        </div>
-        <div class="foot-col">
-          <h4>Support</h4>
-          <ul>
-            <li><a href="support.html">Support</a></li>
-            <li><a href="tel:+18773623799">+1 (877) EMBER-99</a></li>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
-          </ul>
-        </div>
-      </nav>
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="/" aria-label="AllEmber home">
+        <svg viewBox="40 40 120 120" aria-hidden="true"><g fill="currentColor"><polygon points="80,40 97,40 57,160 40,160"/><rect x="105" y="40" width="55" height="16"/><rect x="105" y="92" width="55" height="16"/><rect x="105" y="144" width="55" height="16"/></g></svg>
+        <span><em>All</em>Ember</span>
+      </a>
+      <p class="foot-legal">AllEmber Systems<br>Ember Intelligence LLC<br><span>A Delaware LLC · File No. 10630937</span></p>
     </div>
-    <div class="foot-px" aria-hidden="true">
-      <img src="/assets/px/px_consult.svg" alt="">
-      <img src="/assets/px/px_hearth.svg" alt="">
-      <img src="/assets/px/px_tender.svg" alt="">
+    <div>
+      <h4>Ember</h4>
+      <ul>
+        <li><a href="/#approach">How it works</a></li>
+        <li><a href="/#build">What we build</a></li>
+        <li><a href="/#why">Why Ember</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="team.html">Who we are</a></li>
+        <li><a href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book a call</a></li>
+        <li><a href="hearth-login.html">Log in</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="tel:+18773623799">+1 (877) EMBER-99</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+      </ul>
     </div>
   </div>
+  <div class="foot-base">
+    <p>Digital transformation and automation agency.</p>
+    <p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>
+    <p>© 2026 Ember Intelligence LLC</p>
+  </div>
+  <p class="foot-marks">Product names and logos are trademarks of their respective owners, shown to identify our partner programs and the tools Ember works with.</p>
 </footer>
 
 </body>
