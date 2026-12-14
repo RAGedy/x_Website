@@ -236,11 +236,19 @@ img,svg,canvas{display:block}
   box-shadow:inset 0 0 0 1px var(--c-line);transition:box-shadow .25s ease}
 .tile-main{grid-row:1 / span 2;aspect-ratio:auto}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%}
-.tile.speak{box-shadow:inset 0 0 0 2px var(--c-live)}
+/* the speaking ring sits above the photo */
+.tile::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--c-live);
+  opacity:0;transition:opacity .25s ease;pointer-events:none}
+.tile.speak::after{opacity:1}
+/* a portrait shown zoomed out: narrower than the tile, over a blurred copy of itself, edges faded in */
+.tile-zoom::before{content:"";position:absolute;inset:-14%;background:var(--photo) center 18%/cover no-repeat;filter:blur(14px) brightness(.9)}
+.tile-zoom img{inset:auto;top:0;left:50%;width:auto;height:142%;max-width:none;transform:translateX(-50%);object-fit:fill;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
 .tile-you{display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#222634,#15171f 70%)}
 .you-av{display:grid;place-items:center;width:42%;max-width:56px;aspect-ratio:1;border-radius:50%;background:#2b3040}
 .you-av svg{width:54%;height:54%;fill:none;stroke:#c9ccd6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.tile-name{position:absolute;left:6px;bottom:6px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 12px);height:21px;
+.tile-name{position:absolute;z-index:3;left:6px;bottom:6px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 12px);height:21px;
   padding:0 7px;border-radius:5px;background:rgba(8,9,13,.72);font:500 11px/1 var(--sans);color:#f4f2ed;white-space:nowrap;overflow:hidden}
 .lvl{display:inline-flex;align-items:flex-end;gap:2px;height:9px;flex:0 0 auto}
 .lvl b{width:2px;height:3px;border-radius:1px;background:#6c7080}
