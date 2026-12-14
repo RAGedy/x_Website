@@ -1,11 +1,11 @@
 # AllEmber
 
-> AllEmber (Ember Intelligence LLC, a Delaware limited liability company, Delaware File No. 10630937, doing business as AllEmber Systems) is a digital transformation and automation agency. We go into companies of any background — consulting, finance, research, manufacturing, small business — find the manual work worth automating, build it into the tools the team already uses, and keep an engineer on retainer so it stays current. That means automated workflows, retrieval over a company's own knowledge, secure MCP servers, agents, and custom software that replaces the SaaS a team rents. Tagline: "Find out what your team can automate."
+> AllEmber (Ember Intelligence LLC, a Delaware limited liability company, Delaware File No. 10630937, doing business as AllEmber Systems) is a digital transformation and automation agency. We go into companies of any background — consulting, finance, research, manufacturing, small business — find the manual work worth automating, build it, and keep an engineer on retainer so it stays current. That means automated workflows, retrieval over a company's own knowledge, secure MCP servers, agents, and custom software that replaces the SaaS a team rents. Tagline: "Find out what your team can automate."
 
 ## How we help
 
 - **Initial Consult** (free, 30 minutes): a call to see what SaaS you can eliminate, what you can automate, and how you can generate more revenue.
-- **Build**: our engineers do the actual work — automating your workflows, wiring in your tools, and delivering it as Hearth and custom software.
+- **Build**: our engineers do the actual work — automating your workflows and delivering it as Hearth and custom software.
 - **Engineer on Retainer**: one of our engineers (a forward-deployed engineer) stays on retainer and keeps everything up to date, proactively.
 - **Hearth Software Suite**: our own tools for tabular data (Hearth Tables), documents (Hearth Docs), automated workflows (Hearth Flows), knowledge retrieval (Hearth Recall), a shared agent memory layer (Hearth Hivemind / Hearth Brain), and monitoring (Hearth Watch).
 
@@ -27,7 +27,7 @@ AllEmber takes on enterprise-grade custom software engagements: software built a
 
 - [Home](https://www.allember.com/): what AllEmber does, how an engagement runs (free consult, build, engineer on retainer), what we build, and why it costs less than rented SaaS.
 - [Replace your SaaS](https://www.allember.com/saas): landing page for the SaaS replacement offering. Custom software built around a client's team in place of the subscriptions they rent, an engineer on retainer to maintain it, and a free 30-minute call to scope it.
-- [No AI yet?](https://www.allember.com/no-ai-yet): article on going from an "AI pile" to a unified, tended AI stack.
+- [No AI yet?](https://www.allember.com/no-ai-yet): article for firms that have AI tools but little automation yet: how an engagement runs, with two client examples.
 - [Team](https://www.allember.com/team): two founders (Colden Johnson, CEO; Krishna Thiagarajan, COO) and four founding engineers.
 - [Support](https://www.allember.com/support): support@allember.com or +1 (877) EMBER-99 (+1 877-362-3799), one-business-day response.
 - [Privacy](https://www.allember.com/privacy) · [Terms](https://www.allember.com/terms)
