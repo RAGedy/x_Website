@@ -1,6 +1,6 @@
 # AllEmber
 
-> AllEmber (Ember Intelligence LLC, a Delaware limited liability company, Delaware File No. 10630937, doing business as AllEmber Systems) is a digital transformation and automation agency. We go into companies of any background — consulting, finance, research, manufacturing, small business — find the manual work worth automating, build it into the tools the team already uses, and keep an engineer on retainer so it stays current. That means automated workflows, retrieval over a company's own knowledge, secure MCP servers, agents, and custom software that replaces the SaaS a team rents. Tagline: "Automate the manual work on your team."
+> AllEmber (Ember Intelligence LLC, a Delaware limited liability company, Delaware File No. 10630937, doing business as AllEmber Systems) is a digital transformation and automation agency. We go into companies of any background — consulting, finance, research, manufacturing, small business — find the manual work worth automating, build it into the tools the team already uses, and keep an engineer on retainer so it stays current. That means automated workflows, retrieval over a company's own knowledge, secure MCP servers, agents, and custom software that replaces the SaaS a team rents. Tagline: "Find out what your team can automate."
 
 ## How we help
 
