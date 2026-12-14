@@ -10,8 +10,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(root, 'index.html'),
-        classic: resolve(root, 'classic.html'),
-        'classic-team': resolve(root, 'classic-team.html'),
+        // classic.html and classic-team.html (the design before December 2026) stay in the
+        // repo as the old copy but are left out of the build, so they are not on the live site.
         team: resolve(root, 'team.html'),
         support: resolve(root, 'support.html'),
         privacy: resolve(root, 'privacy.html'),
