@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a free call — AllEmber</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png?v=3">
+<link rel="canonical" href="https://www.allember.com/book">
+<meta property="og:url" content="https://www.allember.com/book">
+<meta name="description" content="Book a free 20-minute call with Ember. Answer a few short questions about your team, then pick a time.">
+<meta property="og:title" content="Book a free call — AllEmber">
+<meta property="og:description" content="Book a free 20-minute call with Ember. Answer a few short questions about your team, then pick a time.">
+<meta property="og:image" content="https://www.allember.com/assets/ember_fireplace_stars_faithful.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","@id":"https://www.allember.com/book","url":"https://www.allember.com/book","name":"Book a free call","description":"Book a free 20-minute call with Ember. Answer a few short questions about your team, then pick a time.","isPartOf":{"@id":"https://www.allember.com/#website"},"about":{"@id":"https://www.allember.com/#org"}}</script>
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');try{var q=/[?&]mode=(light|dark)/.exec(location.search);var m=q?q[1]:localStorage.getItem('ae-linework-mode');if(m==='light')d.dataset.mode='light'}catch(e){}})();
+</script>
+<script type="module" src="/src/pages/book.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= HEADER (no menu: the page has one job) ================= -->
+<header class="head" data-section="header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="AllEmber home">
+      <svg viewBox="40 40 120 120" aria-hidden="true"><g fill="currentColor"><polygon points="80,40 97,40 57,160 40,160"/><rect x="105" y="40" width="55" height="16"/><rect x="105" y="92" width="55" height="16"/><rect x="105" y="144" width="55" height="16"/></g></svg>
+      <span><em>All</em>Ember</span>
+    </a>
+    <div class="head-r">
+      <button class="btn mode" id="mode" data-track="theme-toggle" type="button" aria-label="Switch between dark and light">
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="book" id="book" data-section="form">
+  <div class="wrap book-grid">
+
+    <div class="book-intro">
+      <div>
+        <h1 id="title" tabindex="-1">What&rsquo;s worth automating at your&nbsp;company?</h1>
+        <p class="book-sub" id="sub">Seven short questions, then pick a time for your free 20&#8209;minute call. Your answers let us go straight to your problem.</p>
+      </div>
+      <!-- The homepage figure, drawn in step by step: one ring of triangles per answer. src/pages/book.js -->
+      <svg class="whirl-steps" id="whirl" viewBox="0 0 320 320" aria-hidden="true"></svg>
+    </div>
+
+    <!-- The steps are drawn by src/pages/book.js from src/js/bookQuestions.js. -->
+    <div class="book-card" id="card">
+      <div class="book-bar" id="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i></div>
+      <form class="book-form" id="form" method="post" novalidate>
+        <p class="book-slow">The form is taking a while to load. You can also <a href="https://allember.neetocal.com/discovery-call" data-track="book-direct-slow">pick a time directly</a> or email <a href="mailto:founders@allember.com" data-track="email-founders-slow">founders@allember.com</a>.</p>
+      </form>
+    </div>
+
+    <div class="book-cal" id="cal" hidden>
+      <p class="book-note" id="cal-loading" role="status">Loading the calendar&hellip;</p>
+      <div class="book-note book-note--stuck" id="cal-stuck" hidden>
+        <p>The calendar isn&rsquo;t loading here. Your answers are saved.</p>
+        <a class="pillbtn ember" data-cal-link data-track="book-direct-stuck" href="https://allember.neetocal.com/discovery-call" target="_blank" rel="noopener">Open the calendar</a>
+      </div>
+      <div id="neetocal"></div>
+      <p class="book-foot" id="cal-foot"><button class="book-back" id="cal-back" type="button" data-track="calendar-back">Change my answers</button><span>Trouble with the calendar? <a data-cal-link data-track="book-direct" href="https://allember.neetocal.com/discovery-call" target="_blank" rel="noopener">Open it in a new tab</a></span></p>
+    </div>
+
+  </div>
+  <p class="sr-only" id="say" aria-live="polite"></p>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot book-end" data-section="footer">
+  <div class="foot-base">
+    <p>Prefer email? <a href="mailto:founders@allember.com" data-track="email-founders">founders@allember.com</a></p>
+    <p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>
+    <p>© 2026 Ember Intelligence LLC</p>
+  </div>
+</footer>
+
+</body>
+</html>

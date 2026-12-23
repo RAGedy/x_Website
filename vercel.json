@@ -56,7 +56,7 @@
       "permanent": true
     },
     {
-      "source": "/:page(team|support|privacy|terms|no-ai-yet|saas)",
+      "source": "/:page(team|support|privacy|terms|no-ai-yet|saas|book)",
       "has": [
         {
           "type": "host",

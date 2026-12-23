@@ -3,6 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import config from '../vite.config.js'
+import { STEPS } from '../src/js/bookQuestions.js'
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const doc = read('ANALYTICS.md')
@@ -50,3 +51,8 @@ for (const page of pages) {
     for (const [, label] of html.matchAll(/\sdata-track="([^"]*)"/g)) documented(label)
   })
 }
+
+test('/book: every step and label drawn by its script is documented', () => {
+  for (const { key } of STEPS) documented(key)
+  for (const [, label] of read('src/pages/book.js').matchAll(/'((?:form|ending|consent)-[a-z-]+)'/g)) documented(label)
+})

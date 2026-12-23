@@ -16,3 +16,6 @@ const names = [
 ]
 for (const [selector, key, name] of names) document.querySelectorAll(selector).forEach(el => { el.dataset[key] = name })
 document.querySelectorAll('button.nav-link').forEach(el => { el.dataset.track = `menu-${el.textContent.trim().toLowerCase().replaceAll(' ', '-')}` })
+
+// Booking goes through our own form. Changed here so the policy itself stays as written.
+document.querySelectorAll('[href*="neetocal.com"]').forEach(a => { a.href = '/book'; a.removeAttribute('target') })

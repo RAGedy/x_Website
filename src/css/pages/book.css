@@ -1,0 +1,126 @@
+/* /book: the questions and the calendar. Tokens and buttons come from linework.css. */
+
+.book{min-height:calc(100svh - 69px - 66px)}
+.book-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start;
+  padding-top:clamp(32px,6vh,72px);padding-bottom:72px}
+.book h1{font-size:clamp(34px,4.1vw,54px);line-height:1;letter-spacing:-.045em;max-width:11em;text-wrap:balance}
+.book h1:focus,.book h2:focus{outline:none}
+.book-sub{margin-top:18px;max-width:32em;font-size:16px;color:var(--ink-2);text-wrap:pretty}
+
+/* ---------- the figure: lit rings are answered steps ---------- */
+.whirl-steps{width:min(100%,340px);margin-top:24px}
+.whirl-steps polygon{fill:none;stroke:var(--line-2);stroke-width:1;stroke-linejoin:round;transition:stroke .6s ease var(--d,0s)}
+.whirl-steps .lit{stroke:color-mix(in srgb,var(--lay-b) var(--heat),var(--lay-a))}
+.whirl-steps .core{stroke:none;fill:transparent;transition:fill .8s ease .4s}
+.whirl-steps .core.lit{fill:var(--lay-b)}
+
+/* ---------- the card ---------- */
+.book-card{position:relative;overflow:hidden;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.book-bar{height:3px;background:var(--line)}
+.book-bar i{display:block;height:100%;width:100%;transform:scaleX(var(--done,0));transform-origin:left;
+  background:linear-gradient(90deg,var(--ember-fill),var(--ember-hi));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.book-form{display:flex;flex-direction:column;min-height:480px;padding:clamp(20px,3.2vw,40px)}
+.book-count{font:500 12.5px/1 var(--mono);color:var(--ink-3)}
+.book-form fieldset{min-width:0;margin:0;padding:0;border:0}
+.book-form legend{display:block;width:100%;padding:0}
+.book-form h2{margin-top:14px;font-size:clamp(23px,2.3vw,29px);line-height:1.18;letter-spacing:-.03em;text-wrap:balance}
+.book-hint{margin-top:10px;font-size:14.5px;color:var(--ink-2);text-wrap:pretty}
+.book-body{margin-top:26px}
+.js .is-new .book-step{animation:step-in .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes step-in{from{opacity:0;transform:translateY(8px)}}
+
+/* fields */
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.field label{display:block;margin-bottom:7px;font-size:14px;font-weight:500}
+.field input,.answer{display:block;width:100%;border:1px solid var(--line-2);border-radius:9px;background:var(--bg);color:var(--ink);
+  font:400 16px/1.5 var(--sans);transition:border-color .15s}
+.field input{height:48px;padding:0 14px}
+.answer{min-height:132px;padding:12px 14px;resize:vertical}
+.field input:hover,.answer:hover{border-color:var(--ink-3)}
+.field input:focus,.answer:focus{outline:2px solid var(--ember-hi);outline-offset:-1px;border-radius:9px}
+.answer::placeholder{color:var(--ink-3);opacity:1}
+.book-form [aria-invalid="true"]{border-color:var(--bad)}
+.bad{display:block;margin-top:7px;font-size:13.5px;color:var(--bad)}
+.bad:empty{display:none}
+:root{--bad:#ff8f80}
+:root[data-mode="light"]{--bad:#b3261e}
+
+/* consent */
+.consents{display:grid;gap:14px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.consent{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.consent input{appearance:none;width:20px;height:20px;margin:1px 0 0;border:1px solid var(--ink-3);border-radius:5px;background:var(--bg);cursor:pointer}
+.consent input:checked{border-color:var(--ember-edge);background:var(--ember-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4.5 9.3 3 3 6-6.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.consent b{font-weight:500;color:var(--ink)}
+.consent a,.book-slow a,.book-foot a,.book-end p:first-child a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:3px}
+.consent a:hover,.book-foot a:hover{text-decoration-color:currentColor}
+.leave-empty{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* choices */
+.choices{display:grid;gap:9px}
+.choice{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:center;min-height:54px;padding:11px 14px;
+  border:1px solid var(--line-2);border-radius:9px;background:var(--bg);font-size:16px;line-height:1.35;cursor:pointer;
+  transition:border-color .15s,background .15s}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice kbd{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface-2);
+  font:500 12.5px/1 var(--mono);color:var(--ink-2);transition:background .15s,border-color .15s,color .15s}
+.choice:hover{border-color:var(--ink-3)}
+.choice:has(:checked){border-color:var(--ember-edge);background:var(--ember-soft)}
+.choice:has(:checked) kbd{background:var(--ember-fill);border-color:var(--ember-edge);color:#fff}
+.choice:has(:focus-visible){outline:2px solid var(--ember-hi);outline-offset:2px}
+
+/* actions */
+.book-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:auto;padding-top:28px}
+.book-acts .pillbtn{height:46px;padding:0 22px;font-size:14px}
+.book-back{padding:12px 4px;font-size:14.5px;color:var(--ink-2)}
+.book-back:hover{color:var(--ink)}
+.book-keys{margin-left:auto;font-size:13px;color:var(--ink-3)}
+.book-keys kbd{font:500 12px/1 var(--mono);color:var(--ink-2)}
+.book-end-text{display:grid;gap:12px;max-width:34em;font-size:16px;color:var(--ink-2)}
+.book-slow{color:var(--ink-2);animation:late 0s 4s both}
+.book-slow a{white-space:nowrap}
+@keyframes late{from{visibility:hidden}to{visibility:visible}}
+
+/* ---------- the calendar ----------
+   It starts loading one step early, out of sight, so it is ready when asked for.
+   NeetoCal's theme is dark in both modes, so it sits in a dark panel of the same
+   colour. If the card colour changes in NeetoCal's Theme tab, change --cal too. */
+.book-cal{--cal:#181b1f;min-width:0}
+.book-cal #neetocal{border-radius:16px;background:var(--cal);box-shadow:0 0 0 1px var(--line-2),0 24px 50px -28px rgba(0,0,0,.6)}
+.book-cal.is-warming{position:absolute;left:0;right:0;height:0;overflow:hidden;visibility:hidden}
+.book-cal iframe{color-scheme:light;border-radius:16px;margin:0 auto}
+.book-note{display:grid;justify-items:center;gap:18px;padding:72px 20px;border-radius:16px;background:var(--cal);
+  text-align:center;color:#b9bac0}
+.book-note[hidden],.book-cal[hidden],.book-foot[hidden]{display:none}
+.book-cal:not(.is-ready) #neetocal{height:0;overflow:hidden}
+.book-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;margin-top:14px;font-size:14px;color:var(--ink-2)}
+.is-calendar .book-grid{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:clamp(24px,4vh,44px)}
+.is-calendar .book-intro{display:flex;align-items:center;justify-content:space-between;gap:32px;width:100%;max-width:1072px;margin:0 auto}
+.is-calendar .book-cal{width:100%;max-width:1072px;margin:0 auto}
+.is-calendar h1{font-size:clamp(32px,3.6vw,46px);max-width:none}
+.is-calendar .book-sub{margin-top:12px;max-width:44em}
+.is-calendar .whirl-steps{flex:0 0 auto;width:112px;margin:-6px 0}
+
+.book-end{border-top:0}
+
+@media (max-width:860px){
+  .book-grid{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:24px;padding-bottom:40px}
+  .book-intro{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:16px;align-items:start}
+  .book h1,.is-calendar h1{font-size:clamp(28px,7.6vw,40px)}
+  .book-sub{margin-top:10px;font-size:15px}
+  .whirl-steps,.is-calendar .whirl-steps{width:84px;margin:-4px 0 0}
+  .whirl-steps polygon{stroke-width:2.2}
+  .whirl-steps polygon:nth-child(even):not(.core){display:none}
+  /* after the first step the question is what matters, so the intro steps back */
+  .is-under-way .book-sub,.is-under-way .book-intro{display:none}
+  .book-form{min-height:0}
+}
+@media (max-width:560px){
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .is-calendar .wrap{padding-inline:8px}
+  .is-calendar .book-intro,.is-calendar .book-foot{padding-inline:8px}
+}
+@media (hover:none){.book-keys{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .js .is-new .book-step{animation:none}
+  .whirl-steps polygon,.whirl-steps .core,.book-bar i{transition:none}
+}
