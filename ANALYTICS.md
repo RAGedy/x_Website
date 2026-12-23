@@ -6,10 +6,11 @@ We record how people use the public site: where they land, what they click, how 
 
 ## How it works
 
-`src/js/visits.js` in the browser → `POST /e` on our own domain → the `/e` rewrite in `vercel.json` → Mello's `/collect` → Mello's `/marketing` dashboard (sign-in required).
+`src/js/visits.js` in the browser → `POST /e` on our own domain → a small Vercel Function, `api/forward.js` → Mello's `/collect` → Mello's `/marketing` dashboard (sign-in required).
 
 - Each page's script in `src/pages/` starts the tracker with `import('../js/visits.js').catch(() => {})`. It stays a separate file so that an ad blocker or an error can only stop the tracking, never the page.
 - The page view is sent first. Everything else waits for its response, because that response sets the visitor cookie. If the visitor leaves before it arrives, everything is sent anyway and Mello matches it by page view id (`pid`).
+- The Function adds the visitor's IP address and country, which a plain rewrite to Mello loses. Without a country, Mello puts everyone in privacy mode. To forward another address, add it to `PATHS` there and add a rewrite in `vercel.json`.
 - If `/e` fails three times in a row, or refuses a request, tracking stops until the next page view.
 - Not tracked: `/hearth-login`, `app.allember.com`, and pages that aren't in the build.
 

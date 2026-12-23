@@ -28,7 +28,7 @@
     },
     {
       "source": "/e",
-      "destination": "https://35.232.234.222.sslip.io/collect"
+      "destination": "/api/forward?to=collect"
     },
     {
       "source": "/subcat",
