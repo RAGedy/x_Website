@@ -11,8 +11,7 @@ export const CONSENT = {
 
 // `ends: true` leads to the courteous ending instead of the calendar.
 export const STEPS = [
-  { key: 'contact', question: 'Where can we reach you?', type: 'contact',
-    hint: 'Someone from Ember may call or email you about your call, so use details you check.' },
+  { key: 'contact', question: 'Where can we reach you?', type: 'contact' },
   { key: 'goal', question: 'What brings you to Ember?', type: 'choice', options: [
     { value: 'replace_saas', label: 'We pay for software we’d like to replace' },
     { value: 'automate_work', label: 'Our team does too much by hand' },
@@ -21,7 +20,7 @@ export const STEPS = [
     { value: 'just_looking', label: 'I’m just looking around for now', ends: true },
   ] },
   { key: 'problem', question: 'Which task or tool costs your team the most time or money?', type: 'text', max: 1500,
-    hint: 'A sentence or two is plenty. Say who does it and how often, or what you pay.',
+    hint: "If you don't know yet, that's ok. Just say so.",
     placeholder: 'Two of us spend most of Friday copying hours from timesheets into invoices.' },
   { key: 'monthly_cost', question: 'Counting people’s time and subscriptions, about how much does it cost you each month?', type: 'choice',
     hint: 'A rough guess is fine.', options: [

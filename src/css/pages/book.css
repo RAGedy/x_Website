@@ -5,7 +5,7 @@
   padding-top:clamp(32px,6vh,72px);padding-bottom:72px}
 .book h1{font-size:clamp(34px,4.1vw,54px);line-height:1;letter-spacing:-.045em;max-width:11em;text-wrap:balance}
 .book h1:focus,.book h2:focus{outline:none}
-.book-sub{margin-top:18px;max-width:32em;font-size:16px;color:var(--ink-2);text-wrap:pretty}
+.book-sub{margin-top:12px;max-width:44em;font-size:16px;color:var(--ink-2);text-wrap:pretty}
 
 /* ---------- the figure: lit rings are answered steps ---------- */
 .whirl-steps{width:min(100%,340px);margin-top:24px}
@@ -75,7 +75,7 @@
 .book-back:hover{color:var(--ink)}
 .book-keys{margin-left:auto;font-size:13px;color:var(--ink-3)}
 .book-keys kbd{font:500 12px/1 var(--mono);color:var(--ink-2)}
-.book-end-text{display:grid;gap:12px;max-width:34em;font-size:16px;color:var(--ink-2)}
+.book-end-text{max-width:34em;font-size:16px;color:var(--ink-2)}
 .book-slow{color:var(--ink-2);animation:late 0s 4s both}
 .book-slow a{white-space:nowrap}
 @keyframes late{from{visibility:hidden}to{visibility:visible}}
@@ -97,7 +97,6 @@
 .is-calendar .book-intro{display:flex;align-items:center;justify-content:space-between;gap:32px;width:100%;max-width:1072px;margin:0 auto}
 .is-calendar .book-cal{width:100%;max-width:1072px;margin:0 auto}
 .is-calendar h1{font-size:clamp(32px,3.6vw,46px);max-width:none}
-.is-calendar .book-sub{margin-top:12px;max-width:44em}
 .is-calendar .whirl-steps{flex:0 0 auto;width:112px;margin:-6px 0}
 
 .book-end{border-top:0}
@@ -106,12 +105,12 @@
   .book-grid{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:24px;padding-bottom:40px}
   .book-intro{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:16px;align-items:start}
   .book h1,.is-calendar h1{font-size:clamp(28px,7.6vw,40px)}
-  .book-sub{margin-top:10px;font-size:15px}
+  .book-sub{font-size:15px}
   .whirl-steps,.is-calendar .whirl-steps{width:84px;margin:-4px 0 0}
   .whirl-steps polygon{stroke-width:2.2}
   .whirl-steps polygon:nth-child(even):not(.core){display:none}
   /* after the first step the question is what matters, so the intro steps back */
-  .is-under-way .book-sub,.is-under-way .book-intro{display:none}
+  .is-under-way .book-intro{display:none}
   .book-form{min-height:0}
 }
 @media (max-width:560px){

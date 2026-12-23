@@ -222,8 +222,7 @@ function drawEnding() {
     el('div', { className: 'book-step' },
       el('h2', { id: 'question', tabIndex: -1 }, 'No problem. Come back whenever you’re ready.'),
       el('div', { className: 'book-body book-end-text' },
-        el('p', {}, `Thanks for telling us${name ? `, ${name}` : ''}. When you want to know what’s worth automating, the call is free and takes 20 minutes.`),
-        el('p', {}, 'If you picked that by mistake, or change your mind, go back and carry on from where you were.'))),
+        el('p', {}, `Thanks for telling us${name ? `, ${name}` : ''}. When you want to know what’s worth automating, the call is free and takes 20 minutes.`))),
     el('div', { className: 'book-acts' },
       el('button', { type: 'button', className: 'pillbtn ember', data: { track: 'ending-change-answer' }, onclick: back }, 'Change my answer'),
       el('a', { className: 'pillbtn', href: '/#approach', data: { track: 'ending-see-how' } }, 'See how Ember works')))
@@ -361,7 +360,7 @@ const CALENDAR = 'discovery-call', CALENDAR_ID = 'b7273dea-9fbc-4005-8f04-083f2b
 let frameFor = null, ready = false, counted = false, stuckTimer
 const frame = () => $('#neetocal iframe')
 const title = $('#title'), sub = $('#sub')
-const intro = [title.innerHTML, sub.innerHTML]
+const intro = title.innerHTML
 const loadScript = () => {
   if (window.neetoCal) return
   window.neetoCal = { embed: (...args) => window.neetoCal.q.push(args), q: [] }
@@ -395,12 +394,14 @@ function hideCalendar() {
   clearTimeout(stuckTimer)
   cal.classList.remove('is-warming')
   cal.hidden = true
-  ;[title.innerHTML, sub.innerHTML] = intro
+  title.innerHTML = intro
+  sub.hidden = true
 }
 function showCalendar() {
   cal.hidden = cal.inert = false
   cal.classList.remove('is-warming')
   title.textContent = `Pick a time, ${state.contact.first_name.trim()}.`
+  sub.hidden = false
   sub.textContent = '20 minutes on Google Meet, free. Times are shown in your time zone.'
   loadCalendar()
   settle()
