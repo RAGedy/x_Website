@@ -3,7 +3,8 @@
 // headers out of those, and without a country every visitor is put in privacy mode.
 
 const MELLO = 'https://35.232.234.222.sslip.io'
-const PATHS = { collect: '/collect' }  // the only places a request can go: ?to=<key>
+// The only places a request can go: ?to=<key>
+const PATHS = { collect: '/collect', lead: '/lead', 'lead-health': '/lead/health' }
 
 const PASS_ON = [
   'content-type', 'cookie', 'user-agent', 'x-real-ip', 'x-vercel-forwarded-for',
@@ -11,16 +12,16 @@ const PASS_ON = [
 ]
 const PASS_BACK = ['content-type', 'retry-after']
 
-export async function POST(request) {
+async function forward(request) {
   const path = PATHS[new URL(request.url).searchParams.get('to')]
   if (!path) return new Response(null, { status: 404 })
 
   const pick = (from, names) => names.flatMap(n => from.has(n) ? [[n, from.get(n)]] : [])
   try {
     const res = await fetch(MELLO + path, {
-      method: 'POST',
+      method: request.method,
       headers: pick(request.headers, PASS_ON),
-      body: await request.arrayBuffer(),
+      body: request.method === 'POST' ? await request.arrayBuffer() : undefined,
       redirect: 'manual',
       signal: AbortSignal.timeout(8000),
     })
@@ -31,3 +32,5 @@ export async function POST(request) {
     return new Response(null, { status: 502 })
   }
 }
+
+export { forward as GET, forward as POST }

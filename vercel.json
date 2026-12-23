@@ -31,6 +31,14 @@
       "destination": "/api/forward?to=collect"
     },
     {
+      "source": "/lead",
+      "destination": "/api/forward?to=lead"
+    },
+    {
+      "source": "/lead/health",
+      "destination": "/api/forward?to=lead-health"
+    },
+    {
       "source": "/subcat",
       "destination": "/subcat.png"
     }
