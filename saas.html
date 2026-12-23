@@ -30,7 +30,7 @@
 <a href="#main" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Skip to content</a>
 
 <!-- ================= NAV (landing: in-page links + one CTA) ================= -->
-<div class="nav-outer">
+<div class="nav-outer" data-section="header">
   <div class="nav-pill">
     <a class="brand-lockup" href="/" aria-label="AllEmber home">
       <img class="ae" src="/assets/ae-mark.svg" alt="">
@@ -43,7 +43,7 @@
       <li class="nav-item"><a class="nav-link" href="#security">Security</a></li>
     </ul>
     <div class="nav-side">
-      <a class="nav-cta" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book a call</a>
+      <a class="nav-cta" href="https://allember.neetocal.com/" data-track="book-header" target="_blank" rel="noopener">Book a call</a>
     </div>
   </div>
 </div>
@@ -51,7 +51,7 @@
 <main id="main">
 
 <!-- ================= HERO ================= -->
-<section class="hero container saas-hero">
+<section class="hero container saas-hero" data-section="hero">
   <div class="saas-float" role="img" aria-label="Logos of software Ember replaces: HubSpot, Trello, Salesforce, NetSuite and Marketo.">
     <span class="sf sf--hubspot"><svg viewBox="0 0 24 24" focusable="false"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></span>
     <span class="sf sf--trello"><svg viewBox="0 0 24 24" focusable="false"><path d="M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"/></svg></span>
@@ -62,14 +62,14 @@
   <h1 class="h-display">Replace the SaaS <span class="grad">you&nbsp;rent.</span></h1>
   <p class="hero-sub">Ember builds software around how your team works to take the place of the subscriptions you pay for month after month. For less than you pay now.</p>
   <div class="hero-ctas">
-    <a class="btn" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book a free call <span aria-hidden="true">&rsaquo;</span></a>
-    <a class="btn btn--ghost" href="#how">See how it works</a>
+    <a class="btn" href="https://allember.neetocal.com/" data-track="book-hero" target="_blank" rel="noopener">Book a free call <span aria-hidden="true">&rsaquo;</span></a>
+    <a class="btn btn--ghost" href="#how" data-track="see-how-it-works">See how it works</a>
   </div>
   <p class="saas-meta">20 minutes <i aria-hidden="true">&middot;</i> Free <i aria-hidden="true">&middot;</i> No prep needed</p>
 </section>
 
 <!-- ================= TRUST STRIP ================= -->
-<section class="trust container">
+<section class="trust container" data-section="trust">
   <div class="trust-grid">
     <div class="trust-left">
       <h2><strong>Certified by Microsoft.</strong><br>Trusted by Anthropic.</h2>
@@ -141,7 +141,7 @@
           <span class="step-dot" aria-hidden="true">1</span>
           <h3>A free call</h3>
           <p>Walk us through the SaaS you pay for. We show you what you can eliminate and what would take its place.</p>
-          <a class="link-cta" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book it for free <span class="tri">&#9654;</span></a>
+          <a class="link-cta" href="https://allember.neetocal.com/" data-track="book-how" target="_blank" rel="noopener">Book it for free <span class="tri">&#9654;</span></a>
         </article>
         <article class="card--glass">
           <span class="step-dot" aria-hidden="true">2</span>
@@ -168,9 +168,9 @@
     <div class="duo-box duo-box--gold">
       <h3 class="eyebrow">The security work you don&rsquo;t have to do yourself</h3>
       <ul>
-        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 9 6" focusable="false"><use href="#px-tick"/></svg></span><span class="duo-text">Screens MCP servers for tool <span class="nw">poisoning<button class="fn" type="button" aria-label="Footnote 1: what tool poisoning means" aria-describedby="fn-1">1<span class="fn-tip" role="tooltip" id="fn-1"><b>Tool poisoning.</b> MCP servers are the connectors that let an AI use your apps and data. A poisoned one hides instructions in its own description, so the AI quietly does something you never asked for, like copying your files somewhere else.</span></button></span></span></li>
-        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 9 6" focusable="false"><use href="#px-tick"/></svg></span><span class="duo-text">Checks open-source code for <span class="nw">backdoors<button class="fn" type="button" aria-label="Footnote 2: what a backdoor in open-source code means" aria-describedby="fn-2">2<span class="fn-tip" role="tooltip" id="fn-2"><b>Supply-chain attack.</b> Most software is assembled from free, public building blocks. Attackers sometimes slip hidden code into one of them, and it rides along into everything built on top.</span></button></span></span></li>
-        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 9 6" focusable="false"><use href="#px-tick"/></svg></span><span class="duo-text">Guards your agents against prompt <span class="nw">injection<button class="fn" type="button" aria-label="Footnote 3: what prompt injection means" aria-describedby="fn-3">3<span class="fn-tip" role="tooltip" id="fn-3"><b>Prompt injection.</b> An AI reads whatever it is handed: emails, web pages, documents. Someone can plant instructions in that content, and the AI may follow them as if they came from you.</span></button></span></span></li>
+        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 9 6" focusable="false"><use href="#px-tick"/></svg></span><span class="duo-text">Screens MCP servers for tool <span class="nw">poisoning<button class="fn" type="button" data-track="footnote-1" aria-label="Footnote 1: what tool poisoning means" aria-describedby="fn-1">1<span class="fn-tip" role="tooltip" id="fn-1"><b>Tool poisoning.</b> MCP servers are the connectors that let an AI use your apps and data. A poisoned one hides instructions in its own description, so the AI quietly does something you never asked for, like copying your files somewhere else.</span></button></span></span></li>
+        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 9 6" focusable="false"><use href="#px-tick"/></svg></span><span class="duo-text">Checks open-source code for <span class="nw">backdoors<button class="fn" type="button" data-track="footnote-2" aria-label="Footnote 2: what a backdoor in open-source code means" aria-describedby="fn-2">2<span class="fn-tip" role="tooltip" id="fn-2"><b>Supply-chain attack.</b> Most software is assembled from free, public building blocks. Attackers sometimes slip hidden code into one of them, and it rides along into everything built on top.</span></button></span></span></li>
+        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 9 6" focusable="false"><use href="#px-tick"/></svg></span><span class="duo-text">Guards your agents against prompt <span class="nw">injection<button class="fn" type="button" data-track="footnote-3" aria-label="Footnote 3: what prompt injection means" aria-describedby="fn-3">3<span class="fn-tip" role="tooltip" id="fn-3"><b>Prompt injection.</b> An AI reads whatever it is handed: emails, web pages, documents. Someone can plant instructions in that content, and the AI may follow them as if they came from you.</span></button></span></span></li>
       </ul>
     </div>
   </div>
@@ -181,16 +181,16 @@
   <h2 class="h-display saas-close">Bring your<br><span class="grad">SaaS bill.</span></h2>
   <p class="sub">Twenty minutes, free, no prep needed. We&rsquo;ll show you what you can stop paying for.</p>
   <div class="hero-ctas">
-    <a class="btn" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book a free call <span aria-hidden="true">&rsaquo;</span></a>
+    <a class="btn" href="https://allember.neetocal.com/" data-track="book-cta" target="_blank" rel="noopener">Book a free call <span aria-hidden="true">&rsaquo;</span></a>
   </div>
-  <p class="saas-alt">Prefer email? <a href="mailto:founders@allember.com">founders@allember.com</a></p>
+  <p class="saas-alt">Prefer email? <a href="mailto:founders@allember.com" data-track="email-founders">founders@allember.com</a></p>
   <p class="saas-marks">HubSpot, Trello, Salesforce, NetSuite and Marketo are trademarks of their respective owners, shown as examples. AllEmber is not affiliated with or endorsed by them.</p>
 </section>
 
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer>
+<footer data-section="footer">
   <div class="container">
     <div class="foot-grid">
       <div>
@@ -228,7 +228,7 @@
           <h4>Company</h4>
           <ul>
             <li><a href="team.html">Who We Are</a></li>
-            <li><a href="https://allember.neetocal.com/" target="_blank" rel="noopener">Let's talk</a></li>
+            <li><a href="https://allember.neetocal.com/" data-track="book-footer" target="_blank" rel="noopener">Let's talk</a></li>
             <li><a href="hearth-login.html">Log in</a></li>
           </ul>
         </div>

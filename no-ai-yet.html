@@ -26,7 +26,7 @@
 <a href="#main" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Skip to content</a>
 
 <!-- ================= NAV ================= -->
-<div class="nav-outer">
+<div class="nav-outer" data-section="header">
   <div class="nav-pill">
     <a class="brand-lockup" href="/" aria-label="AllEmber home">
       <img class="ae" src="/assets/ae-mark.svg" alt="">
@@ -35,7 +35,7 @@
     </a>
     <ul class="nav-menu">
       <li class="nav-item">
-        <button class="nav-link" type="button">How We Help</button>
+        <button class="nav-link" type="button" data-track="menu-how-we-help">How We Help</button>
         <div class="nav-drop">
           <ul>
             <li><a href="/#approach"><span class="t">Initial Consult</span></a></li>
@@ -46,7 +46,7 @@
       </li>
       <li class="nav-item"><a class="nav-link" href="team.html">Who We Are</a></li>
       <li class="nav-item">
-        <button class="nav-link" type="button">Resources</button>
+        <button class="nav-link" type="button" data-track="menu-resources">Resources</button>
         <div class="nav-drop">
           <ul>
             <li><a href="support.html"><span class="t">Support</span></a></li>
@@ -58,8 +58,8 @@
     </ul>
     <div class="nav-side">
       <a class="textlink" href="hearth-login.html">Log in</a>
-      <a class="nav-cta" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Let's talk</a>
-      <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
+      <a class="nav-cta" href="https://allember.neetocal.com/" data-track="book-header" target="_blank" rel="noopener">Let's talk</a>
+      <button class="nav-burger" id="navBurger" data-track="menu-toggle" type="button" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -87,7 +87,7 @@
     <h1>No AI yet? <span class="grad">You're closer than you think.</span></h1>
     <p class="standfirst">Consulting, finance, research, nonprofits &mdash; every firm we meet is one good engagement away from automation that actually works.</p>
     <div class="byline"><b>The Ember team</b><span>&middot;</span><span>July 2026</span><span>&middot;</span><span>4 min read</span></div>
-    <div class="pbodytext">
+    <div class="pbodytext" data-section="article">
       <p>Most companies don't have an AI problem. They have an AI <strong>pile</strong>. A Copilot license someone turned on. A ChatGPT tab open in every browser. A folder of PDFs nobody can search. The tools are all there, and the manual work hasn't gone anywhere. What's missing is someone to find what's worth automating, build it, and keep it running.</p>
       <p>That's what AllEmber does. We're a digital transformation and automation agency. We go into companies of any background &mdash; consulting shops, finance teams, research labs, small businesses &mdash; and do three things: find the manual work worth automating, build the software that does it, and keep an engineer on it as your business changes.</p>
       <div class="stardiv" aria-hidden="true">&#10022;</div>
@@ -100,17 +100,17 @@
       <p>It's the same three-pronged approach whether you're a two-person shop or a two-hundred-person firm: finance teams usually start with their tables and filings, consultancies with proposals and firm memory, research groups with overnight web sweeps, marketers with a secured Google Ads connection. Wherever you start, it ends the same way: the manual work automated, and an engineer keeping it that way.</p>
       <p>The firms pulling ahead aren't the ones with the biggest AI budgets. They're the ones that stopped letting the pile grow and started treating AI like infrastructure: <strong>built once, tended always.</strong></p>
     </div>
-    <div class="post-cta">
+    <div class="post-cta" data-section="cta">
       <h3>Okay &mdash; let's get you scheduled for that consult.</h3>
       <p>Twenty minutes, free, no prep needed. Bring your messiest workflow.</p>
-      <a class="btn" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Schedule that consult <span aria-hidden="true">&rsaquo;</span></a>
+      <a class="btn" href="https://allember.neetocal.com/" data-track="book-article" target="_blank" rel="noopener">Schedule that consult <span aria-hidden="true">&rsaquo;</span></a>
     </div>
   </article>
 </div>
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer>
+<footer data-section="footer">
   <div class="container">
     <div class="foot-grid">
       <div>
@@ -148,7 +148,7 @@
           <h4>Company</h4>
           <ul>
             <li><a href="team.html">Who We Are</a></li>
-            <li><a href="https://allember.neetocal.com/" target="_blank" rel="noopener">Let's talk</a></li>
+            <li><a href="https://allember.neetocal.com/" data-track="book-footer" target="_blank" rel="noopener">Let's talk</a></li>
             <li><a href="hearth-login.html">Log in</a></li>
           </ul>
         </div>

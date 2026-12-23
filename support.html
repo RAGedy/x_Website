@@ -23,7 +23,7 @@
 <a href="#main" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Skip to content</a>
 
 <!-- ================= NAV ================= -->
-<div class="nav-outer">
+<div class="nav-outer" data-section="header">
   <div class="nav-pill">
     <a class="brand-lockup" href="/" aria-label="AllEmber home">
       <img class="ae" src="/assets/ae-mark.svg" alt="">
@@ -32,7 +32,7 @@
     </a>
     <ul class="nav-menu">
       <li class="nav-item">
-        <button class="nav-link" type="button">How We Help</button>
+        <button class="nav-link" type="button" data-track="menu-how-we-help">How We Help</button>
         <div class="nav-drop">
           <ul>
             <li><a href="/#approach"><span class="t">Initial Consult</span></a></li>
@@ -43,7 +43,7 @@
       </li>
       <li class="nav-item"><a class="nav-link" href="team.html">Who We Are</a></li>
       <li class="nav-item">
-        <button class="nav-link" type="button">Resources</button>
+        <button class="nav-link" type="button" data-track="menu-resources">Resources</button>
         <div class="nav-drop">
           <ul>
             <li><a href="support.html"><span class="t">Support</span></a></li>
@@ -55,8 +55,8 @@
     </ul>
     <div class="nav-side">
       <a class="textlink" href="hearth-login.html">Log in</a>
-      <a class="nav-cta" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Let's talk</a>
-      <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
+      <a class="nav-cta" href="https://allember.neetocal.com/" data-track="book-header" target="_blank" rel="noopener">Let's talk</a>
+      <button class="nav-burger" id="navBurger" data-track="menu-toggle" type="button" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -78,24 +78,24 @@
 </div>
 
 <main id="main">
-<section class="page-hero container">
+<section class="page-hero container" data-section="hero">
   <h1 class="h-xl"><span class="grad">Support.</span></h1>
   <p class="sub">If you're experiencing an issue with the Ember MCP connector or have a question about your account, we're here to help.</p>
 </section>
-<section class="container page-bottom">
+<section class="container page-bottom" data-section="help">
   <div class="supp-grid">
     <article class="card">
       <div class="card-band"><img loading="lazy" decoding="async" src="/assets/px/px_consult.svg" alt=""></div>
       <h3>Contact support</h3>
-      <p>Email us at <a href="mailto:support@allember.com" style="color:#fff;text-decoration:underline;text-underline-offset:3px">support@allember.com</a> and we'll respond within one business day. Prefer the phone? Call <a href="tel:+18773623799" style="color:#fff;text-decoration:underline;text-underline-offset:3px">+1&nbsp;(877)&nbsp;EMBER-99</a> &mdash; that&rsquo;s +1&nbsp;(877)&nbsp;362-3799.</p>
-      <a class="link-cta" href="tel:+18773623799">Call support <span class="tri">&#9654;</span></a>
-      <a class="link-cta" href="mailto:support@allember.com">Email support <span class="tri">&#9654;</span></a>
+      <p>Email us at <a href="mailto:support@allember.com" data-track="email-support-text" style="color:#fff;text-decoration:underline;text-underline-offset:3px">support@allember.com</a> and we'll respond within one business day. Prefer the phone? Call <a href="tel:+18773623799" data-track="call-support-text" style="color:#fff;text-decoration:underline;text-underline-offset:3px">+1&nbsp;(877)&nbsp;EMBER-99</a> &mdash; that&rsquo;s +1&nbsp;(877)&nbsp;362-3799.</p>
+      <a class="link-cta" href="tel:+18773623799" data-track="call-support-button">Call support <span class="tri">&#9654;</span></a>
+      <a class="link-cta" href="mailto:support@allember.com" data-track="email-support-button">Email support <span class="tri">&#9654;</span></a>
     </article>
     <article class="card">
       <div class="card-band"><img loading="lazy" decoding="async" src="/assets/px/px_alert.svg" alt=""></div>
       <h3>Common issues</h3>
       <p><strong style="color:#fff">Connection errors</strong> &mdash; If Ember loses access to your Microsoft 365 account, try disconnecting and reconnecting via your Microsoft account's connected app settings, then re-authorize Ember.</p>
-      <p><strong style="color:#fff">Other questions</strong> &mdash; For anything else, email <a href="mailto:support@allember.com" style="color:#fff;text-decoration:underline;text-underline-offset:3px">support@allember.com</a> with a brief description of the issue and the Microsoft account you're using.</p>
+      <p><strong style="color:#fff">Other questions</strong> &mdash; For anything else, email <a href="mailto:support@allember.com" data-track="email-support-issues" style="color:#fff;text-decoration:underline;text-underline-offset:3px">support@allember.com</a> with a brief description of the issue and the Microsoft account you're using.</p>
     </article>
   </div>
   <p class="meta-line">Support is provided by Ember Intelligence LLC. Response time: within one business day.</p>
@@ -104,7 +104,7 @@
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer>
+<footer data-section="footer">
   <div class="container">
     <div class="foot-grid">
       <div>
@@ -142,7 +142,7 @@
           <h4>Company</h4>
           <ul>
             <li><a href="team.html">Who We Are</a></li>
-            <li><a href="https://allember.neetocal.com/" target="_blank" rel="noopener">Let's talk</a></li>
+            <li><a href="https://allember.neetocal.com/" data-track="book-footer" target="_blank" rel="noopener">Let's talk</a></li>
             <li><a href="hearth-login.html">Log in</a></li>
           </ul>
         </div>

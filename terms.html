@@ -23,7 +23,7 @@
 <a href="#main" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Skip to content</a>
 
 <!-- ================= NAV ================= -->
-<div class="nav-outer">
+<div class="nav-outer" data-section="header">
   <div class="nav-pill">
     <a class="brand-lockup" href="/" aria-label="AllEmber home">
       <img class="ae" src="/assets/ae-mark.svg" alt="">
@@ -32,7 +32,7 @@
     </a>
     <ul class="nav-menu">
       <li class="nav-item">
-        <button class="nav-link" type="button">How We Help</button>
+        <button class="nav-link" type="button" data-track="menu-how-we-help">How We Help</button>
         <div class="nav-drop">
           <ul>
             <li><a href="/#approach"><span class="t">Initial Consult</span></a></li>
@@ -43,7 +43,7 @@
       </li>
       <li class="nav-item"><a class="nav-link" href="team.html">Who We Are</a></li>
       <li class="nav-item">
-        <button class="nav-link" type="button">Resources</button>
+        <button class="nav-link" type="button" data-track="menu-resources">Resources</button>
         <div class="nav-drop">
           <ul>
             <li><a href="support.html"><span class="t">Support</span></a></li>
@@ -55,8 +55,8 @@
     </ul>
     <div class="nav-side">
       <a class="textlink" href="hearth-login.html">Log in</a>
-      <a class="nav-cta" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Let's talk</a>
-      <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
+      <a class="nav-cta" href="https://allember.neetocal.com/" data-track="book-header" target="_blank" rel="noopener">Let's talk</a>
+      <button class="nav-burger" id="navBurger" data-track="menu-toggle" type="button" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -80,30 +80,30 @@
 <main id="main">
 
 <!-- ================= PAGE HERO ================= -->
-<section class="page-hero container">
+<section class="page-hero container" data-section="hero">
   <p class="eyebrow">Legal</p>
   <h1 class="h-xl"><span class="grad">Terms.</span></h1>
   <p class="sub">Terms of service for Ember Intelligence.</p>
 </section>
 
 <!-- ================= CONTENT ================= -->
-<section class="container page-bottom">
+<section class="container page-bottom" data-section="terms">
   <div class="numsecs">
     <div class="num-sec"><span class="num">01</span><p>Use of Ember Intelligence's platform is governed by a Master Services Agreement entered into directly between Ember Intelligence LLC, a Delaware limited liability company (Delaware File No. 10630937), and each customer. Our standard terms cover service description, scope of license, customer data, confidentiality, security obligations, warranties, limitations of liability, and termination &mdash; calibrated for vendor diligence at finance and consulting firms.</p></div>
     <div class="num-sec"><span class="num">02</span><p>A copy of our current MSA, along with applicable order forms and data-processing terms, is provided to prospective customers and design partners on request. Public terms-of-service publication is scheduled alongside our general-availability launch. For vendor diligence we also provide, on request: live Microsoft Partner Center verification of Partner ID 7132521 (a Partner Location Account ID registered to Ember Intelligence LLC, WA, US), and evidence of our Delaware standing &mdash; File No. 10630937, independently verifiable through the Delaware Division of Corporations entity search.</p></div>
   </div>
   <div class="cta-strip">
-    <p style="margin-top:0">To request the current MSA or terms package, contact <a href="mailto:legal@allember.com">legal@allember.com</a> or the founders at <a href="mailto:founders@allember.com">founders@allember.com</a>.</p>
+    <p style="margin-top:0">To request the current MSA or terms package, contact <a href="mailto:legal@allember.com" data-track="email-legal-text">legal@allember.com</a> or the founders at <a href="mailto:founders@allember.com" data-track="email-founders-text">founders@allember.com</a>.</p>
     <div class="hero-ctas">
-      <a class="btn" href="mailto:legal@allember.com">legal@allember.com</a>
-      <a class="btn btn--ghost" href="mailto:founders@allember.com">founders@allember.com</a>
+      <a class="btn" href="mailto:legal@allember.com" data-track="email-legal-button">legal@allember.com</a>
+      <a class="btn btn--ghost" href="mailto:founders@allember.com" data-track="email-founders-button">founders@allember.com</a>
     </div>
   </div>
   <p class="meta-line">Last updated &middot; 2026-05-14</p>
 </section>
 
 <!-- ================= FOOTER ================= -->
-<footer>
+<footer data-section="footer">
   <div class="container">
     <div class="foot-grid">
       <div>
@@ -141,7 +141,7 @@
           <h4>Company</h4>
           <ul>
             <li><a href="team.html">Who We Are</a></li>
-            <li><a href="https://allember.neetocal.com/" target="_blank" rel="noopener">Let's talk</a></li>
+            <li><a href="https://allember.neetocal.com/" data-track="book-footer" target="_blank" rel="noopener">Let's talk</a></li>
             <li><a href="hearth-login.html">Log in</a></li>
           </ul>
         </div>

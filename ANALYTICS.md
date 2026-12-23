@@ -1,0 +1,106 @@
+# Visitor tracking
+
+We record how people use the public site: where they land, what they click, how long they spend on each page and section, and whether they click through to book a call. There is no third-party analytics.
+
+> **Rule: any change to a page, section, button or the booking flow must update both the tracking names and this file, in the same commit.** `npm test` fails if they drift apart.
+
+## How it works
+
+`src/js/visits.js` in the browser → `POST /e` on our own domain → the `/e` rewrite in `vercel.json` → Mello's `/collect` → Mello's `/marketing` dashboard (sign-in required).
+
+- Each page's script in `src/pages/` starts the tracker with `import('../js/visits.js').catch(() => {})`. It stays a separate file so that an ad blocker or an error can only stop the tracking, never the page.
+- The page view is sent first. Everything else waits for its response, because that response sets the visitor cookie. If the visitor leaves before it arrives, everything is sent anyway and Mello matches it by page view id (`pid`).
+- If `/e` fails three times in a row, or refuses a request, tracking stops until the next page view.
+- Not tracked: `/hearth-login`, `app.allember.com`, and pages that aren't in the build.
+
+## Events
+
+| Event | When | What it holds |
+|---|---|---|
+| `page_view` | A page opens, or is restored with back/forward | path, title, referrer (no query string), the five `utm_` tags, `viewport_w`, `viewport_h`, language, timezone, `nav_type` |
+| `engagement` | Every 15 s of active time, and on leaving | Running totals for the page view: `engaged_ms`, `visible_ms`, `scroll_pct`, `sections` |
+| `click` | Any link, button or tab | `label`, `kind`, `section`, and `href` without its query string |
+| `booking_start` | Also sent when the link goes to NeetoCal or `/book` | `label`, `section` |
+| `form_step` | Sent by page code | `step`, `index`, `total`, `action` (view, complete, back) |
+| `form_error` | Sent by page code | `step`, `field` |
+| `calendar_view` | Sent by page code | nothing |
+| `booking_complete` | Sent by page code, only when NeetoCal reports a confirmed booking | `source` |
+
+- **Kinds:** `book`, `nav` (header and footer links), `tab`, `outbound`, `email`, `control` (buttons), `link` (the rest, including phone numbers).
+- **Active time** (`engaged_ms`) counts while the tab is visible and focused and there was activity in the last 30 seconds: mouse, touch, scroll, a key press, coming back to the tab, or a video playing on screen. The homepage demo video loops by itself, so a page left open on it keeps counting.
+- **Section time:** each active second goes to the one section filling most of the screen. The header is sticky, so it gets clicks but no time.
+- **Scroll** is the deepest point seen, including the first screen. A short page starts near 100%.
+
+We never record what someone types, form values, or full addresses with query strings.
+
+## Section keys and labels
+
+A section's key is its `data-section`, or its `id` if it has none. A click's label is the element's `data-track`, or its text in lower case with dashes. Clicks outside any section get the section `page`.
+
+| Page | Sections, in page order | Labels in the page body |
+|---|---|---|
+| `/` | `hero`, `credentials`, `approach`, `clients`, `build`, `why`, `verticals` (hidden for now), `cta` | `book-hero`, `see-how-it-works`, `book-approach`, `book-build`, `book-why`, `tab-finance`, `tab-consulting`, `tab-research`, `tab-manufacturing`, `tab-small-business`, `email-founders`, `book-cta`, `start-here` |
+| `/team` | `hero`, `founders`, `engineers`, `cta` | `book-cta`, `start-here` |
+| `/saas` | `hero`, `trust`, `why`, `how`, `security`, `book` | `book-hero`, `see-how-it-works`, `book-how`, `footnote-1`, `footnote-2`, `footnote-3`, `book-cta`, `email-founders` |
+| `/no-ai-yet` | `article`, `cta` | `book-article` |
+| `/support` | `hero`, `help` | `email-support-text`, `call-support-text`, `call-support-button`, `email-support-button`, `email-support-issues` |
+| `/privacy` | `hero`, `policy` | `email-privacy` |
+| `/terms` | `hero`, `terms` | `email-legal-text`, `email-founders-text`, `email-legal-button`, `email-founders-button` |
+
+`/privacy` gets its names from `src/pages/privacy.js`, so the policy text needs no markup.
+
+Every page also has `header` and `footer`:
+
+- **Header:** `book-header`, `menu-toggle` (phones, not `/saas`), `theme-toggle` (`/` and `/team`), `menu-how-we-help` and `menu-resources` (the older pages). Links use their text: `allember-home`, `log-in`, `how-it-works`, `what-we-build`, `why-ember`, `who-we-are`, `why-switch`, `security`, `team`, `initial-consult`, `build`, `fde-on-retainer`, `support`, `privacy-policy`, `terms-of-service`.
+- **Footer:** `book-footer`. Links use their text: the header names above, plus `finance`, `consulting`, `research`, `manufacturing`, `small-business`, `1-877-ember-99`, `privacy`, `terms`.
+- **Outside any section:** `skip-to-content`.
+
+Adding something:
+
+- **Section:** give it an `id` or a `data-section`. Don't nest sections: the outer one would take all the time.
+- **Button, or link in the page body:** give it a `data-track`.
+- **Booking link:** give it `data-track="book-<place>"`, unique on the page.
+- **Page:** start the tracker from its script in `src/pages/`.
+- Keep existing names when wording changes, or the history splits in two.
+
+## Sending events from page code
+
+```js
+const visits = import('../js/visits.js').catch(() => null)
+
+visits.then(v => v?.track('form_step', { step: 'contact', index: 1, total: 6, action: 'view' }))
+const pid = (await visits)?.currentPid() ?? null
+```
+
+- `track(type, props)` sends only the four "page code" events above, and only the fields listed. Anything else is dropped, so an answer can't slip in. To add an event, add it to `PAGE_EVENTS` in `visits.js` and to this file.
+- `currentPid()` is the id of the current page view, or null. It changes when a page is restored with back/forward, so read it when you need it.
+- Both must stay optional: the page has to work when `visits` is null.
+
+## Who is who
+
+Mello decides this, not the browser.
+
+- **Normal:** a random id in the cookie `ev`, which page scripts can't read. It lasts 395 days. The same browser is the same visitor. IP address and approximate location are stored.
+- **Privacy mode:** used when the browser sends Global Privacy Control, when the visitor is in the EU, EEA, UK or Switzerland, or when the country is unknown. No cookie and no stored IP. Visits can be linked within a day, not across days.
+- **Shared IP:** shown only as a hint that two visitors may be related. Offices share IPs.
+- **No fingerprinting.**
+- **Automated browsers:** the tracker sends `wd: true` for them, and Mello flags them.
+- **Kept for:** 13 months.
+
+## Leaving yourself out
+
+Open `https://www.allember.com/?ember_internal=1` once in each browser you use. The parameter disappears from the address bar and your visits are marked internal. `?ember_internal=0` undoes it. Safari forgets it after 7 days, because a page script sets this cookie.
+
+## Testing
+
+- `npm test` checks the names in the pages against this file.
+- `npm run build && npm run test:collector` serves the built site at http://localhost:4180 and prints every event. Click around, switch tabs and go back.
+- On the live site, open the browser's network panel and filter for `/e`. A 204 means the events were accepted.
+
+## Not measured yet
+
+- **Completed bookings.** `booking_start` means someone clicked, not that they booked. `booking_complete` is ready, but nothing sends it yet.
+- Anything on NeetoCal's own site.
+- Visitors who block scripts or block `/e`.
+- Clicks in the moment before the tracker loads.
+- Changing homepage tabs with the arrow keys.

@@ -31,7 +31,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ================= HEADER ================= -->
-<header class="head" id="head">
+<header class="head" id="head" data-section="header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="AllEmber home">
       <svg viewBox="40 40 120 120" aria-hidden="true"><g fill="currentColor"><polygon points="80,40 97,40 57,160 40,160"/><rect x="105" y="40" width="55" height="16"/><rect x="105" y="92" width="55" height="16"/><rect x="105" y="144" width="55" height="16"/></g></svg>
@@ -44,13 +44,13 @@
       <a href="team.html" aria-current="page">Who we are</a>
     </nav>
     <div class="head-r">
-      <button class="btn mode" id="mode" type="button" aria-label="Switch between dark and light">
+      <button class="btn mode" id="mode" data-track="theme-toggle" type="button" aria-label="Switch between dark and light">
         <svg class="moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
         <svg class="sun" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
       <a class="btn hide-m" href="hearth-login.html">Log in</a>
-      <a class="btn solid" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book a call</a>
-      <button class="btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+      <a class="btn solid" href="https://allember.neetocal.com/" data-track="book-header" target="_blank" rel="noopener">Book a call</a>
+      <button class="btn burger" id="burger" data-track="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -58,7 +58,7 @@
 <main id="main">
 
 <!-- ================= PAGE HERO ================= -->
-<section class="shero" data-anim>
+<section class="shero" data-section="hero" data-anim>
   <div class="hero-bg" aria-hidden="true"><div class="plane"></div></div>
   <div class="wrap">
     <h1>The team behind AllEmber&nbsp;Systems.</h1>
@@ -66,7 +66,7 @@
 </section>
 
 <!-- ================= FOUNDERS ================= -->
-<section class="people" data-once>
+<section class="people" data-section="founders" data-once>
   <div class="wrap people-head"><h2>The founders.</h2></div>
   <div class="people-grid two">
     <article class="person rise" style="--i:0">
@@ -91,7 +91,7 @@
 </section>
 
 <!-- ================= FOUNDING ENGINEERS ================= -->
-<section class="people" data-once>
+<section class="people" data-section="engineers" data-once>
   <div class="wrap people-head"><h2>The engineers.</h2></div>
   <div class="people-grid four">
     <article class="person rise" style="--i:0">
@@ -134,22 +134,22 @@
 </section>
 
 <!-- ================= CTA ================= -->
-<section class="cta" data-anim>
+<section class="cta" data-section="cta" data-anim>
   <div class="hero-bg" aria-hidden="true"><div class="plane"></div></div>
   <div class="wrap">
     <h2>Don't fall behind. Pull ahead.</h2>
     <p class="sub">Book a free 20-minute call to see what's worth automating at your firm.</p>
     <div class="ctas">
-      <a class="pillbtn ember" href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book a free call <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="pillbtn ember" href="https://allember.neetocal.com/" data-track="book-cta" target="_blank" rel="noopener">Book a free call <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <p class="cta-alt">New to automation? <a href="no-ai-yet.html">Start here</a>.</p>
+    <p class="cta-alt">New to automation? <a href="no-ai-yet.html" data-track="start-here">Start here</a>.</p>
   </div>
 </section>
 
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer class="foot">
+<footer class="foot" data-section="footer">
   <div class="foot-grid">
     <div>
       <a class="brand" href="/" aria-label="AllEmber home">
@@ -170,7 +170,7 @@
       <h4>Company</h4>
       <ul>
         <li><a href="team.html">Who we are</a></li>
-        <li><a href="https://allember.neetocal.com/" target="_blank" rel="noopener">Book a call</a></li>
+        <li><a href="https://allember.neetocal.com/" data-track="book-footer" target="_blank" rel="noopener">Book a call</a></li>
         <li><a href="hearth-login.html">Log in</a></li>
       </ul>
     </div>

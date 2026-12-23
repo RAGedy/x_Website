@@ -27,6 +27,10 @@
       "destination": "/robots-app.txt"
     },
     {
+      "source": "/e",
+      "destination": "https://35.232.234.222.sslip.io/collect"
+    },
+    {
       "source": "/subcat",
       "destination": "/subcat.png"
     }
