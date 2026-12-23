@@ -45,6 +45,7 @@ function describe(el) {
 let pid, arrival, queue, ready, sending, failures
 let engaged, visible, scrollPct, sections, sentVisible, lastSentAt
 let lastTick, lastActivity, wasVisible, wasFocused, inView
+let step, steps  // on /book: the step on screen, and the time on each
 
 const add = (type, props) => {
   if (failures >= MAX_FAILURES || queue.length >= MAX_QUEUE) return
@@ -132,6 +133,7 @@ function tick() {
     const active = wasFocused ? Math.max(0, Math.min(now, lastActivity + IDLE_MS) - from) : 0
     engaged += active
     if (active && inView) sections[inView] = (sections[inView] || 0) + active
+    if (active && step) steps[step] = (steps[step] || 0) + active
   }
   lastTick = now
   look()
@@ -139,10 +141,11 @@ function tick() {
 
 function reportEngagement() {
   if (visible - sentVisible < 50) return  // leaving fires both pagehide and visibilitychange
+  const rounded = times => Object.fromEntries(Object.entries(times).map(([k, ms]) => [k, Math.round(ms)]))
   const props = {
-    engaged_ms: Math.round(engaged), visible_ms: Math.round(visible), scroll_pct: scrollPct,
-    sections: Object.fromEntries(Object.entries(sections).map(([k, ms]) => [k, Math.round(ms)])),
+    engaged_ms: Math.round(engaged), visible_ms: Math.round(visible), scroll_pct: scrollPct, sections: rounded(sections),
   }
+  if (step) props.steps = rounded(steps)
   sentVisible = visible
   lastSentAt = engaged
   queue = queue.filter(e => e.type !== 'engagement')  // totals are cumulative: only the latest matters
@@ -188,6 +191,7 @@ const PAGE_EVENTS = {
   form_step: ['step', 'index', 'total', 'action'],
   form_error: ['step', 'field'],
   calendar_view: [],
+  calendar_pick: [],
   booking_complete: ['source'],
 }
 const early = []  // events from before the page view started
@@ -195,10 +199,15 @@ const early = []  // events from before the page view started
 export const track = safely((type, props = {}) => {
   if (!pid) return void early.push([type, props])
   if (!PAGE_EVENTS[type]) return
+  active()  // the visitor did something, even if it was inside the calendar's frame
   const known = PAGE_EVENTS[type].filter(k => props[k] !== undefined)
   add(type, Object.fromEntries(known.map(k => [k, typeof props[k] === 'number' ? props[k] : cut(props[k], 60)])))
   flush()
 })
+
+// The step on screen from now on. Active time is counted for each one, so the time on
+// a step someone gives up on is known too: it goes with the last report as they leave.
+export const timeStep = safely(name => { tick(); step = cut(name, 60) })
 
 // The current page view's id, or null. It changes when the page is restored with
 // back/forward, so read it when you need it.
@@ -209,7 +218,7 @@ function pageView(navType) {
   pid = uuid()
   queue = []; ready = sending = false; failures = 0
   engaged = visible = scrollPct = lastSentAt = 0
-  sections = {}; sentVisible = -Infinity
+  sections = {}; steps = {}; sentVisible = -Infinity
   lastTick = lastActivity = performance.now()
   look()
 

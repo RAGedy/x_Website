@@ -264,6 +264,7 @@ let view = null
 function show(next, { focus = true } = {}) {
   view = state.view = next
   save()
+  visits.then(v => v?.timeStep(next))
   const step = STEPS[indexOf(next)]
   const atCalendar = next === 'calendar'
   root.classList.toggle('is-calendar', atCalendar)
@@ -278,7 +279,8 @@ function show(next, { focus = true } = {}) {
     step ? drawStep(step) : drawEnding()
     if (next === 'commitment') warmCalendar()
     if (focus) (step?.type === 'text' && typesWithKeyboard ? $('#answer') : $('#question')).focus({ preventScroll: true })
-    if (step) track('form_step', { step: next, index: indexOf(next) + 1, total: TOTAL, action: 'view' })
+    const about = step ?? STEPS.find(ends)   // the ending belongs to the question that led to it
+    track('form_step', { step: about.key, index: indexOf(about.key) + 1, total: TOTAL, action: step ? 'view' : 'end' })
   }
   if (focus) scrollTo({ top: 0, behavior: 'instant' })
 }
@@ -425,6 +427,8 @@ addEventListener('message', e => {
   const { type, source, payload } = e.data ?? {}
   // The calendar reports its height once it has drawn itself.
   if (type === 'neeto-cal-height-change-event' && e.data.height > 0 && !ready) { ready = true; settle() }
+  // A time was clicked, not booked yet. Which one isn't recorded.
+  if (source === 'neetocal' && type === 'slot_selected' && view === 'calendar' && !booked) track('calendar_pick')
   // Sent by NeetoCal's confirmation page. It also fires, without a date, if that page opens with no booking.
   if (source === 'neetocal' && type === 'booking_confirmed' && /^\d{4}-\d\d-\d\d$/.test(payload?.date)) confirmBooking(payload)
 })
@@ -442,6 +446,7 @@ function confirmBooking({ date, time, time_zone }) {
   booked = true
   record('calendar', 'booked')
   track('booking_complete', { source: 'embed' })
+  visits.then(v => v?.timeStep('booked'))
 }
 $('#cal-back').addEventListener('click', () => {
   // Not history.back(): the calendar adds its own entries, and Back would only move inside it.

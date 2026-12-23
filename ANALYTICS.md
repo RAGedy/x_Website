@@ -19,17 +19,19 @@ We record how people use the public site: where they land, what they click, how 
 | Event | When | What it holds |
 |---|---|---|
 | `page_view` | A page opens, or is restored with back/forward | path, title, referrer (no query string), the five `utm_` tags, `viewport_w`, `viewport_h`, language, timezone, `nav_type` |
-| `engagement` | Every 15 s of active time, and on leaving | Running totals for the page view: `engaged_ms`, `visible_ms`, `scroll_pct`, `sections` |
+| `engagement` | Every 15 s of active time, and on leaving | Running totals for the page view: `engaged_ms`, `visible_ms`, `scroll_pct`, `sections`, and on `/book` `steps` |
 | `click` | Any link, button or tab | `label`, `kind`, `section`, and `href` without its query string |
 | `booking_start` | Also sent when the link goes to `/book` or straight to NeetoCal | `label`, `section` |
-| `form_step` | `/book`: a step is shown, answered, or left with Back | `step`, `index`, `total`, `action` (view, complete, back) |
+| `form_step` | `/book`: a step is shown, answered, or left with Back, or its answer led to the polite ending | `step`, `index`, `total`, `action` (view, complete, back, end) |
 | `form_error` | `/book`: Continue was pressed with a missing or wrong answer | `step`, `field` |
 | `calendar_view` | `/book`: the calendar has loaded and is on screen, once per page view | nothing |
+| `calendar_pick` | `/book`: a time was clicked in the calendar, each time | nothing, not even the time |
 | `booking_complete` | `/book`: the embedded calendar reports a confirmed booking | `source` (`embed`) |
 
 - **Kinds:** `book`, `nav` (header and footer links), `tab`, `outbound`, `email`, `control` (buttons), `link` (the rest, including phone numbers).
 - **Active time** (`engaged_ms`) counts while the tab is visible and focused and there was activity in the last 30 seconds: mouse, touch, scroll, a key press, coming back to the tab, or watching a video on screen that they started or that has sound. A video that autoplays or loops silently, like the homepage demo, doesn't count.
 - **Section time:** each active second goes to the one section filling most of the screen. The header is sticky, so it gets clicks but no time.
+- **Step time** (`steps`, `/book` only): each active second also goes to the step on screen: a question's key, `ending`, `calendar` or `booked`. It is sent on leaving too, so the time on a step someone gives up on is known. Inside NeetoCal's frame we can't see activity, so `calendar` is a minimum.
 - **Scroll** is the deepest point seen, including the first screen. A short page starts near 100%.
 
 We never record what someone types, form values, or full addresses with query strings.
@@ -88,7 +90,7 @@ Every booking link goes to `/book`: contact details, seven questions, then Neeto
 
 - Step keys and option values are stored with every lead and scored by Mello. Never rename or reuse one. Reword the text freely as long as the meaning stays the same.
 - If the meaning changes, use a new key or value, and update the table above and the weights in Mello's `src/lead-fit.js` at the same time. An answer Mello doesn't know scores nothing.
-- Adding, removing or moving a step changes the funnel on Mello's `/marketing` page. Update it too.
+- Adding, removing or moving a step changes the step-by-step view on Mello's `/marketing` page, which follows the events by itself. Check it there. Mello refuses events and actions it doesn't know, and tracking then stops for that page, so add new ones to Mello's `src/analytics.js` and deploy it first.
 - If any word of the text-message consents changes, change `CONSENT_VERSION`. Every lead stores the version it was shown.
 
 **The calendar.** It is NeetoCal's inline embed of `discovery-call`. The visitor's name and email are passed in the frame's address, because that is how NeetoCal fills in its form, so NeetoCal gets them when the last question opens (the calendar loads early to save a wait). `ev_ref` carries the lead's id so Mello can match the booking. A booking is recorded only on NeetoCal's own `booking_confirmed` message from that frame. If the calendar hasn't loaded after 12 seconds, a link to it appears.
@@ -102,9 +104,10 @@ visits.then(v => v?.track('form_step', { step: 'contact', index: 1, total: 6, ac
 const pid = (await visits)?.currentPid() ?? null
 ```
 
-- `track(type, props)` sends only the four "page code" events above, and only the fields listed. Anything else is dropped, so an answer can't slip in. To add an event, add it to `PAGE_EVENTS` in `visits.js` and to this file.
+- `track(type, props)` sends only the "page code" events in `PAGE_EVENTS`, and only the fields listed. Anything else is dropped, so an answer can't slip in. To add an event, add it to `PAGE_EVENTS` in `visits.js` and to this file.
+- `timeStep(name)` says which step is on screen, for step time.
 - `currentPid()` is the id of the current page view, or null. It changes when a page is restored with back/forward, so read it when you need it.
-- Both must stay optional: the page has to work when `visits` is null.
+- All of them must stay optional: the page has to work when `visits` is null.
 
 ## Who is who
 
@@ -115,6 +118,7 @@ Mello decides this, not the browser.
 - **Shared IP:** shown only as a hint that two visitors may be related. Offices share IPs.
 - **No fingerprinting.**
 - **Automated browsers:** the tracker sends `wd: true` for them, and Mello flags them.
+- **Our own team:** browsers marked as below, and visits from our fixed IP addresses. Mello hides them from every number. The addresses are a setting on Mello's server (`ANALYTICS_TEAM_IPS`), never written here. Leads and bookings from them work as usual.
 - **Kept for:** 13 months.
 
 ## Leaving yourself out
@@ -129,7 +133,7 @@ Open `https://www.allember.com/?ember_internal=1` once in each browser you use. 
 
 ## Not measured yet
 
-- Bookings made on NeetoCal's own site, including through the "open it in a new tab" link on `/book`, and steps inside the embedded calendar.
+- Bookings made on NeetoCal's own site, including through the "open it in a new tab" link on `/book`, and what happens inside the embedded calendar besides picking a time and booking it.
 - Visitors who block scripts or block `/e`.
 - Clicks in the moment before the tracker loads.
 - Changing homepage tabs with the arrow keys.
