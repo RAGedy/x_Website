@@ -94,6 +94,12 @@ function flush(leaving) {
 }
 
 /* ---------- time, scroll and sections ---------- */
+const started = new WeakSet()  // videos the visitor started
+const onPlay = safely(({ target: v }) => {
+  const byVisitor = navigator.userActivation?.isActive && !v.autoplay && !v.loop
+  started[byVisitor ? 'add' : 'delete'](v)
+})
+
 function look() {
   wasVisible = document.visibilityState === 'visible'
   wasFocused = document.hasFocus()
@@ -109,9 +115,11 @@ function look() {
     const px = shown(el)
     if (px > most) { most = px; inView = nameOf(el) }
   }
-  // Watching a video is activity, even with the hands off the mouse.
+  // Watching a video is activity, even with the hands off the mouse. One that
+  // plays by itself is not: only sound, or a visitor pressing play, shows interest.
   for (const v of document.querySelectorAll('video')) {
-    if (!v.paused && !v.ended && shown(v) > 0) lastActivity = performance.now()
+    const chosen = started.has(v) || (!v.muted && v.volume > 0)
+    if (chosen && !v.paused && !v.ended && shown(v) > 0) lastActivity = performance.now()
   }
 }
 
@@ -246,6 +254,7 @@ const start = safely(() => {
   // Capture phase: the footnote buttons stop their clicks from bubbling.
   document.addEventListener('click', onClick, true)
   document.addEventListener('auxclick', onClick, true)
+  document.addEventListener('play', onPlay, true)
   addEventListener('focus', back)
   addEventListener('blur', safely(tick))
   document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back())

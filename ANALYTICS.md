@@ -28,7 +28,7 @@ We record how people use the public site: where they land, what they click, how 
 | `booking_complete` | Sent by page code, only when NeetoCal reports a confirmed booking | `source` |
 
 - **Kinds:** `book`, `nav` (header and footer links), `tab`, `outbound`, `email`, `control` (buttons), `link` (the rest, including phone numbers).
-- **Active time** (`engaged_ms`) counts while the tab is visible and focused and there was activity in the last 30 seconds: mouse, touch, scroll, a key press, coming back to the tab, or a video playing on screen. The homepage demo video loops by itself, so a page left open on it keeps counting.
+- **Active time** (`engaged_ms`) counts while the tab is visible and focused and there was activity in the last 30 seconds: mouse, touch, scroll, a key press, coming back to the tab, or watching a video on screen that they started or that has sound. A video that autoplays or loops silently, like the homepage demo, doesn't count.
 - **Section time:** each active second goes to the one section filling most of the screen. The header is sticky, so it gets clicks but no time.
 - **Scroll** is the deepest point seen, including the first screen. A short page starts near 100%.
 
